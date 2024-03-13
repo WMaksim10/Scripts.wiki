@@ -203,23 +203,26 @@ output {
 ![image](https://github.com/WMaksim10/Scripts/assets/91484236/26d6d4f9-8513-40c6-b6c3-3259ed73f85b)
 
  
-Ensuite, Faites quelques visites depuis votre navigateur sur la page d'accueil d'apache http://localhost/ et revenez sur la page de discover :
+**Ensuite, Faites quelques visites depuis votre navigateur sur la page d'accueil d'apache http://localhost/ et revenez sur la page de discover :**
+
+![image](https://github.com/WMaksim10/Scripts/assets/91484236/580c30b3-30d9-46d7-8595-88b21a93e2e3)
 
 
+**Vous avez également la possibilité de filtrer vos logs par champ depuis la barre de recherche du Discover :**
 
+![image](https://github.com/WMaksim10/Scripts/assets/91484236/a88b789e-c11a-4af0-a376-0690a0a1f348)
 
-
-
-
-
-Vous avez également la possibilité de filtrer vos logs par champ depuis la barre de recherche du Discover :
  
-Exemple : "response : 404" pour n'afficher que les requêtes en erreur 404.
-Source
-J’ai surtout utilisé ce site :
-Chapitre 1 :
+_**Exemple : "response : 404" pour n'afficher que les requêtes en erreur 404.**_
+
+## Source
+
+**J’ai surtout utilisé ce site :**
+
+> **Chapitre 1 :**
 https://devopssec.fr/article/installation-configuration-elk
-Chapitre 2 :
+
+> **Chapitre 2 :**
 https://devopssec.fr/article/utilisation-stack-elk-logs-apache
 
 
