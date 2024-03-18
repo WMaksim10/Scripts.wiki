@@ -1,21 +1,4 @@
 # Configuration de ELK
-## SSH
-### Installer SSH
-**Ecrire les commandes suivantes :**
-
-`apt update`
-
-`apt install ssh -y`
-
-### Configurer SSH
-**Dans le fichier /etc/ssh/sshd_config changer les lignes suivantes, en tapant les commandes suivantes :**
-
-`nano /etc/ssh/sshd_config`
-
-```
-#Port 22  >>> Port 5690
-#PermitRootLogin prohibit-password   >>>   PermitRootLogin yes
-```
 ## ELK
 ### Installer ELK
 `wget -qO - https://artifacts.elastic.co/GPG-KEY-elasticsearch | sudo apt-key add -`
