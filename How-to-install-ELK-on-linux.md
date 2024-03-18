@@ -85,7 +85,7 @@ elasticsearch.hosts: ["http://localhost:9200"]
 ```
 systemctl start kibana
 systemctl enable kibana
-apt-get install default-jre -y
+apt install default-jre -y
 ```
 
 **2. Puis vérifier que java est bien installé en écrivant :**
