@@ -1,13 +1,16 @@
 # Configuration de ELK
 ## ELK
 ### Installer ELK
-`wget -qO - https://artifacts.elastic.co/GPG-KEY-elasticsearch | sudo apt-key add -`
 
-`sudo apt-get install apt-transport-https`
+`apt install gnupg`
+
+`apt install apt-transport-https`
+
+`wget -qO - https://artifacts.elastic.co/GPG-KEY-elasticsearch | sudo apt-key add -`
 
 `echo "deb https://artifacts.elastic.co/packages/7.x/apt stable main" | sudo tee -a /etc/apt/sources.list.d/elastic-7.x.list`
 
-`sudo apt-get update -y && sudo apt-get install elasticsearch`
+`apt-get update -y && apt-get install elasticsearch`
 
 ### Configurer ELK
 **1. Dans le fichier `/etc/elasticsearch/jvm.options` changer ces lignes :**
@@ -32,7 +35,7 @@
 
 `systemctl start elasticsearchrch/jvm.options`
 
-`sudo systemctl start elasticsearchrch`
+`systemctl start elasticsearchrch`
 
 **3. Effectuer un test en écrivant cette ligne :**
 
@@ -63,7 +66,7 @@
 
 `systemctl enable elasticsearch`
 
-`sudo apt install kibana -y`
+`apt install kibana -y`
 
 **5. Editer le fichier /etc/kibana/kibana.yml en enlevant les # et en changeant localhost en 0.0.0.0 :**
 
@@ -84,7 +87,7 @@ elasticsearch.hosts: ["http://localhost:9200"]
 ```
 systemctl start kibana
 systemctl enable kibana
-sudo apt-get install default-jre -y
+apt-get install default-jre -y
 ```
 
 **2. Puis vérifier que java est bien installé en écrivant :**
@@ -100,7 +103,7 @@ openjdk version "11.0.7" 2020-04-14
 ### Installer Logstash
 **1. Installer Logstash avec les commandes suivantes :**
 
-`sudo apt-get install logstash`
+`apt-get install logstash`
 
 `systemctl start logstash`
 
@@ -111,9 +114,9 @@ openjdk version "11.0.7" 2020-04-14
 
 `apt-get install -y apache2`
 
-`sudo systemctl start apache2`
+`systemctl start apache2`
 
-`sudo usermod -aG adm logstash`
+`usermod -aG adm logstash`
 
 **2. Créer le fichier /etc/logstash/conf.d/apache.conf et le remplir avec les lignes suivantes :**
 
@@ -149,7 +152,7 @@ output {
 
 `systemctl stop logstash`
 
-`sudo /usr/share/logstash/bin/logstash --path.settings /etc/logstash -f /etc/logstash/conf.d/apache.conf -t`
+`/usr/share/logstash/bin/logstash --path.settings /etc/logstash -f /etc/logstash/conf.d/apache.conf -t`
 
 `systemctl start logstash`
 
