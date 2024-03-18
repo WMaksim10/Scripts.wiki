@@ -66,6 +66,8 @@
 
 **5. Editer le fichier /etc/kibana/kibana.yml en enlevant les # et en changeant localhost en 0.0.0.0 :**
 
+`nano /etc/kibana/kibana.yml`
+
 **Avant :**
 ```
 #server.host: "localhost" 
