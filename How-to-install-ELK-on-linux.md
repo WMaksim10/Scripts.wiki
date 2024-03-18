@@ -2,15 +2,13 @@
 ## ELK
 ### Installer ELK
 
-`apt install gnupg`
+`apt install gnupg apt-transport-https`
 
-`apt install apt-transport-https`
+`wget -qO - https://artifacts.elastic.co/GPG-KEY-elasticsearch | apt-key add -`
 
-`wget -qO - https://artifacts.elastic.co/GPG-KEY-elasticsearch | sudo apt-key add -`
+`echo "deb https://artifacts.elastic.co/packages/7.x/apt stable main" | tee -a /etc/apt/sources.list.d/elastic-7.x.list`
 
-`echo "deb https://artifacts.elastic.co/packages/7.x/apt stable main" | sudo tee -a /etc/apt/sources.list.d/elastic-7.x.list`
-
-`apt-get update -y && apt-get install elasticsearch`
+`apt install elasticsearch`
 
 ### Configurer ELK
 **1. Dans le fichier `/etc/elasticsearch/jvm.options` changer ces lignes :**
