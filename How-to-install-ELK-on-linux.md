@@ -8,7 +8,7 @@
 
 `echo "deb https://artifacts.elastic.co/packages/7.x/apt stable main" | tee -a /etc/apt/sources.list.d/elastic-7.x.list`
 
-`apt install elasticsearch`
+`apt update -y && apt install elasticsearch`
 
 ### Configurer ELK
 **1. Dans le fichier `/etc/elasticsearch/jvm.options` changer ces lignes :**
