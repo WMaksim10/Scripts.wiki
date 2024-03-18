@@ -29,9 +29,7 @@
 -Xmx512m
 ```
 
-**2. Ecrire ces lignes :**
-
-`systemctl start elasticsearchrch/jvm.options`
+**2. Ecrire cette ligne :**
 
 `systemctl start elasticsearchrch`
 
