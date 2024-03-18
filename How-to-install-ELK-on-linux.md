@@ -2,7 +2,7 @@
 ## ELK
 ### Installer ELK
 
-`apt install gnupg apt-transport-https`
+`apt install gnupg apt-transport-https curl`
 
 `wget -qO - https://artifacts.elastic.co/GPG-KEY-elasticsearch | apt-key add -`
 
