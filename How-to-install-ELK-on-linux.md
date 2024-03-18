@@ -101,7 +101,7 @@ openjdk version "11.0.7" 2020-04-14
 ### Installer Logstash
 **1. Installer Logstash avec les commandes suivantes :**
 
-`apt-get install logstash`
+`apt install logstash`
 
 `systemctl start logstash`
 
@@ -110,7 +110,7 @@ openjdk version "11.0.7" 2020-04-14
 **Exemple de configuration Logstash (avec apache2)**
 **1. Installer apache2 et l’utilisateur Logstash :**
 
-`apt-get install -y apache2`
+`apt install -y apache2`
 
 `systemctl start apache2`
 
