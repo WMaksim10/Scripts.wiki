@@ -31,7 +31,7 @@
 
 **2. Ecrire cette ligne :**
 
-`systemctl start elasticsearchrch`
+`systemctl start elasticsearch`
 
 **3. Effectuer un test en écrivant cette ligne :**
 
