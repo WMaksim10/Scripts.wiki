@@ -15,7 +15,7 @@
 
 `nano /etc/elasticsearch/jvm.options`
 
-**Avant (1go)**
+**Avant (1 go)**
 
 ```
 -Xms1g
