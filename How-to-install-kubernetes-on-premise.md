@@ -305,8 +305,17 @@ spec:
 
 `kubectl autoscale deployment nginx-deployment --cpu-percent=50 --min=1 --max=20`
 
+## 5. Tests
 
+**Now you can test if your HPA works**
 
+**First you need to install apache2 (this is what I used, but I'm sure there are a lot of other ways to do it)**
+
+`apt install apache2 -y`
+
+**With apache2 comes ApacheBench, and it is a great way to stress test. I used the following command to test mine**
+
+`ab -n 10000000 -c 10 http://<External_IP>/`
 
 
 
