@@ -1,0 +1,1 @@
+# How to install kubernetes on premise (and nginx with HPA)
