@@ -187,7 +187,126 @@ _**Note: Copy the exact command from the output of ‘kubeadm init’ command. I
 
 **Great, above confirms that master and worker nodes are in ready state.**
 
-##
+## Install and configure nginx with HPA (HorizontalPodAutoscaling)
+
+### 1. Install metrics-server
+
+**The first step is to download the latest Metrics Server manifest file from the Kubernetes GitHub repository.**
+
+`wget https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml`
+
+### 2. Modify Metrics Server Yaml File
+
+**Now, go into the file and add this to it**
+
+`- --kubelet-insecure-tls`
+
+**It should look like this :**
+
+```
+spec:
+  selector:
+    matchLabels:
+      k8s-app: metrics-server
+  strategy:
+    rollingUpdate:
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        k8s-app: metrics-server
+    spec:
+      containers:
+      - args:
+        - --cert-dir=/tmp
+        - --secure-port=10250
+        - --kubelet-preferred-address-types=InternalIP,ExternalIP,Hostname
+        - --kubelet-use-node-status-port
+        - --metric-resolution=15s
+        - --kubelet-insecure-tls
+```
+
+### 3. Deploy Metrics Server
+
+`kubectl apply -f components.yaml`
+
+**After deploying the Metrics Server, verify it’s status by checking the pods status which is running in the kube-system namespace,**
+
+`kubectl get pods -n kube-system`
+
+![Metrics-Server-Pods-Status-Kube-System-768x280](https://github.com/WMaksim10/Scripts/assets/91484236/a5694511-e2ec-4494-977c-9ea18ce063db)
+
+**Finally, you can test the metrics server by running following kubectl command,**
+
+`kubectl top nodes`
+
+### 4. Deploy Nginx with HPA
+
+**Only on master**
+
+**Create the configuration file for nginx**
+
+`touch nginx.yaml`
+
+`nano nginx.yaml`
+
+```
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-svc
+  labels:
+    app: nginx
+spec:
+  ports:
+  - port: 80
+  selector:
+    app: nginx
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment
+  labels:
+    app: nginx
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+      - name: nginx
+        image: nginx
+        ports:
+        - containerPort: 80
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "100m"
+          limits:
+            memory: "128Mi"
+            cpu: "200m"
+```
+
+**Apply the configuration file to kubernetes**
+
+`kubectl apply -f nginx.yaml`
+
+**Add an external IP (the masters IP in my case) to your service**
+
+`kubectl patch svc nginx-svc -p '{"spec":{"externalIPs":["<external_IP>"]}}'`
+
+**Finally configure HPA (You can change the min an max variables if you want, this is the maximum and minimum number of pods that you can have for nginx)**
+
+`kubectl autoscale deployment nginx-deployment --cpu-percent=50 --min=1 --max=20`
+
+
+
 
 
 
