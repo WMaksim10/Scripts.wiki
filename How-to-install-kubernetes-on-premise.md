@@ -1,7 +1,5 @@
 # How to install kubernetes on premise (and nginx with HPA)
 
-## First few things
-
 ### 1. Set Host Name and Update Hosts File
 **Firstly define your hosts in /etc/hosts on all nodes**
 
